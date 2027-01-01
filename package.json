@@ -1,6 +1,6 @@
 {
   "name": "bear.css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency, zero-build atomic CSS utility framework built on a five-level token hierarchy. Native cascade layers, logical properties, fluid type/space scales, container queries.",
   "main": "dist/bear.css",
   "style": "dist/bear.css",
@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "build": "node src/build.js",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "node --test test/bear.test.js"
   },
   "keywords": [
     "css",
