@@ -1,13 +1,15 @@
 // build.js — Zero-dependency compiler and bundler
-const fs = require('fs')
-const path = require('path')
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath, pathToFileURL } from 'url'
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // 1. Compile Config
-function compileConfig() {
+async function compileConfig() {
   const configPath = path.resolve(__dirname, '../bear.config.js')
   let config
   try {
-    config = require(configPath)
+    config = (await import(pathToFileURL(configPath).href)).default
   } catch (err) {
     throw new Error(`Could not load config from ${configPath}: ` + err.message)
   }
@@ -210,7 +212,7 @@ function minifyCSS(css) {
 
 // Main execution flow
 try {
-  compileConfig()
+  await compileConfig()
 
   const entryPath = path.join(__dirname, 'bear.css')
   const bundled = bundle(entryPath)

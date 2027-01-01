@@ -66,3 +66,30 @@ The zero-dependency compiler (`src/build.js`) will:
 3. Bundle and minify everything into `dist/bear.css`.
 
 Link that one file in your HTML — `src/` is never shipped to a browser.
+## Install
+
+```bash
+npm install bear.css
+```
+
+Or vendor the single file — that's the point:
+
+```html
+<link rel="stylesheet" href="bear.css">
+```
+
+Docs, class reference and playground: https://iggydotdev.github.io/bear.css/
+
+## How it compares
+
+| | bear.css | Tailwind v4 | UnoCSS | Open Props |
+|---|---|---|---|---|
+| Dependencies | 0 | build tooling | build tooling | 0 |
+| Build step to consume | none — one CSS file | yes (JIT) | yes (on-demand) | none |
+| Size (gzipped) | 8.6 KB whole framework | ~3–10 KB used utilities | ~3–10 KB used utilities | ~20 KB tokens |
+| Model | Atomic Stack: raw → primitives → tokens → properties → compositions | flat utilities | flat utilities via presets | tokens only, no utilities |
+| Theming | change a token, everything updates | config/CSS vars | presets | custom properties |
+| Understand it in a day | yes — that's the design goal | no | no | yes |
+
+bear.css ships the whole framework in one auditable file. No purge step,
+no missing-class surprises between dev and prod, cache it once.

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   "scale": [0, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
   "base-unit": 4,
   "type-scale-ratio": 1.25,
