@@ -38,6 +38,7 @@
     "url": "https://github.com/iggydotdev/bear.css/issues"
   },
   "engines": {
-    "node": ">=14"
-  }
+    "node": ">=22"
+  },
+  "type": "module"
 }
